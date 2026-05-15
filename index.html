@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EBS Employee Attendance System — Modern GPS-powered workforce attendance tracking for Egypt Bakery Stores." />
+  <title>EBS Attendance System</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text y='.9em' font-size='70' x='15'>🏢</text></svg>" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/landing.css" />
+</head>
+<body class="landing-page">
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Navigation -->
+  <nav class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="/" class="landing-logo">
+        <div class="landing-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="landing-logo-text">
+          <span class="landing-logo-name">EBS Attendance</span>
+          <span class="landing-logo-sub">Egypt Bakery Stores</span>
+        </div>
+      </a>
+
+      <div class="landing-nav-links">
+        <a href="#features" class="landing-nav-link">Features</a>
+        <a href="#about" class="landing-nav-link">About</a>
+      </div>
+
+      <div class="landing-nav-actions">
+        <a href="login.html" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          GPS-Powered Attendance Tracking
+        </div>
+        <h1 class="hero-title">
+          Smart Attendance<br/>for <span class="accent">EBS Teams</span>
+        </h1>
+        <p class="hero-description">
+          A modern, secure employee attendance system built for Egypt Bakery Stores. Check in and out with GPS verification, track your work hours, and manage your attendance records — all from any device.
+        </p>
+        <div class="hero-actions">
+          <a href="register.html" class="btn btn-primary btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            Get Started
+          </a>
+          <a href="login.html" class="btn btn-outline-white btn-lg">Sign In</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value">GPS</span>
+            <span class="hero-stat-label">Location Verified</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">Real-time</span>
+            <span class="hero-stat-label">Attendance Tracking</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">Secure</span>
+            <span class="hero-stat-label">Data & Privacy</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Preview Visual -->
+      <div class="hero-visual">
+        <div class="hero-dashboard-preview">
+          <div class="preview-header">
+            <div class="preview-avatar">AH</div>
+            <div class="preview-user-info">
+              <div class="preview-user-name">Ahmed Hassan</div>
+              <div class="preview-user-role">Senior Baker · IT Dept</div>
+            </div>
+            <div class="preview-status">
+              <span class="preview-status-dot"></span>
+              Checked In
+            </div>
+          </div>
+
+          <div class="preview-time-card">
+            <div class="preview-clock" id="preview-clock">08:42:15</div>
+            <div class="preview-date" id="preview-date">Monday, April 14, 2025</div>
+          </div>
+
+          <div class="preview-actions">
+            <div class="preview-btn preview-btn-checkin">✓ Checked In</div>
+            <div class="preview-btn preview-btn-checkout">Check Out</div>
+          </div>
+
+          <div class="preview-info-row">
+            <span class="preview-info-label">Check-in</span>
+            <span class="preview-info-value">08:42 AM</span>
+          </div>
+          <div class="preview-info-row">
+            <span class="preview-info-label">Location</span>
+            <span class="preview-info-value">Cairo, Egypt</span>
+          </div>
+          <div class="preview-info-row">
+            <span class="preview-info-label">Status</span>
+            <span class="preview-info-value" style="color: var(--success-400);">Present</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="features-inner">
+      <div class="section-header">
+        <div class="section-tag">Features</div>
+        <h2 class="section-title">Everything you need to manage attendance</h2>
+        <p class="section-desc">A complete workforce management solution designed for Egypt Bakery Stores operations.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 class="feature-title">GPS Check-in</h3>
+          <p class="feature-desc">Automatically capture your GPS coordinates when checking in and out. Full location history with Google Maps integration.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="feature-title">Real-time Tracking</h3>
+          <p class="feature-desc">Live clock display, instant check-in confirmation, and real-time attendance status updates for your entire workday.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-title">Secure & Private</h3>
+          <p class="feature-desc">Powered by Supabase with Row Level Security. Each employee can only access their own data. Company email required.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3 class="feature-title">Attendance History</h3>
+          <p class="feature-desc">Full attendance log with check-in/out times, working hours, status tracking, and monthly summaries.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="feature-title">Works on Any Device</h3>
+          <p class="feature-desc">Fully responsive design optimized for Android mobile and desktop. Large touch-friendly buttons for field employees.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3 class="feature-title">Smart Status Detection</h3>
+          <p class="feature-desc">Automatically marks attendance as Present, Late, or Early Leave based on configurable business hour rules.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" style="padding: var(--space-24) 0; background: var(--gray-50);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 var(--space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: center;">
+      <div>
+        <div class="section-tag">About EBS</div>
+        <h2 class="section-title">Built for Egypt Bakery Stores</h2>
+        <p style="font-size: var(--text-base); color: var(--gray-500); line-height: var(--leading-relaxed); margin-bottom: var(--space-6);">
+          The EBS Attendance System is a purpose-built workforce management solution tailored to the operational needs of Egypt Bakery Stores. Employees must register with their official company email to maintain data integrity.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div style="display: flex; align-items: center; gap: var(--space-3);">
+            <div style="width: 32px; height: 32px; background: var(--success-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--gray-600);">Registration restricted to <strong>@egyptbakerystores.com</strong> emails</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);">
+            <div style="width: 32px; height: 32px; background: var(--success-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--gray-600);">Unique employee codes prevent duplicate registrations</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3);">
+            <div style="width: 32px; height: 32px; background: var(--success-50); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-500)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--gray-600);">One check-in and one check-out enforced per day</span>
+          </div>
+        </div>
+      </div>
+      <div style="background: var(--white); border: var(--border-width) solid var(--border-color); border-radius: var(--radius-2xl); padding: var(--space-8); box-shadow: var(--shadow-md);">
+        <h4 style="font-size: var(--text-base); font-weight: var(--fw-semibold); color: var(--gray-700); margin-bottom: var(--space-6);">Coming Soon</h4>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-lg);">
+            <span style="font-size: 1.25rem;">📊</span>
+            <div><div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Admin Dashboard</div><div style="font-size: var(--text-xs); color: var(--gray-400);">Manage all employees & reports</div></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-lg);">
+            <span style="font-size: 1.25rem;">📍</span>
+            <div><div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Geofencing</div><div style="font-size: var(--text-xs); color: var(--gray-400);">Location-restricted check-in zones</div></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-lg);">
+            <span style="font-size: 1.25rem;">🤳</span>
+            <div><div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Selfie Verification</div><div style="font-size: var(--text-xs); color: var(--gray-400);">Camera-based identity check</div></div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); background: var(--gray-50); border-radius: var(--radius-lg);">
+            <span style="font-size: 1.25rem;">📋</span>
+            <div><div style="font-size: var(--text-sm); font-weight: var(--fw-semibold);">Excel Reports</div><div style="font-size: var(--text-xs); color: var(--gray-400);">Export monthly attendance data</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to streamline your attendance?</h2>
+      <p class="cta-desc">Join the EBS team and start tracking your attendance with GPS precision today.</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-white btn-lg">Create Your Account</a>
+        <a href="login.html" class="btn btn-outline-white btn-lg">Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <span class="footer-brand-name">EBS Attendance System</span>
+      </div>
+      <span class="footer-copy">&copy; 2025 Egypt Bakery Stores. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    // Live clock in hero preview
+    function updatePreviewClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const clockEl = document.getElementById('preview-clock');
+      const dateEl  = document.getElementById('preview-date');
+      if (clockEl) clockEl.textContent = timeStr;
+      if (dateEl)  dateEl.textContent  = dateStr;
+    }
+    updatePreviewClock();
+    setInterval(updatePreviewClock, 1000);
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

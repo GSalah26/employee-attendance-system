@@ -1,0 +1,336 @@
+/* ============================================================
+   EBS Attendance System — Dashboard Page
+   ============================================================ */
+
+/* ── Attendance Action Card ──────────────────────────────── */
+.attendance-card {
+  background: linear-gradient(135deg, var(--primary-800) 0%, var(--primary-600) 100%);
+  border: none;
+  color: var(--white);
+  padding: var(--space-8);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255,255,255,0.1) inset;
+  position: relative;
+  overflow: hidden;
+}
+
+.attendance-card::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.attendance-card::after {
+  content: '';
+  position: absolute;
+  bottom: -80px;
+  left: -30px;
+  width: 250px;
+  height: 250px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.attendance-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  position: relative;
+  z-index: 1;
+}
+
+.attendance-greeting {
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.65);
+  margin-bottom: var(--space-1);
+}
+
+.attendance-name {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.attendance-date-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.85);
+  font-weight: var(--fw-medium);
+  backdrop-filter: blur(8px);
+  text-align: right;
+}
+
+.attendance-date-day {
+  font-size: var(--text-xl);
+  font-weight: var(--fw-bold);
+  color: var(--white);
+  display: block;
+}
+
+/* Live Clock */
+.live-clock-section {
+  text-align: center;
+  padding: var(--space-4) 0;
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--space-6);
+}
+
+.live-clock {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--white);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.live-clock-date {
+  font-size: var(--text-base);
+  color: rgba(255,255,255,0.55);
+  margin-top: var(--space-2);
+  font-weight: var(--fw-medium);
+}
+
+/* Action Buttons */
+.attendance-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+  margin-bottom: var(--space-6);
+}
+
+.attendance-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-xl);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+  min-height: 90px;
+}
+
+.attendance-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.attendance-btn-checkin {
+  background: var(--success-500);
+  color: var(--white);
+  border-color: var(--success-400);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+}
+
+.attendance-btn-checkin:hover:not(:disabled) {
+  background: var(--success-600);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.attendance-btn-checkout {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--error-300);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.attendance-btn-checkout:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+  transform: translateY(-2px);
+}
+
+.attendance-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.attendance-btn.completed {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.1);
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.attendance-btn.active-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Info rows at bottom of card */
+.attendance-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  position: relative;
+  z-index: 1;
+}
+
+.attendance-info-item {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+.attendance-info-label {
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 2px;
+}
+
+.attendance-info-value {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--white);
+}
+
+.attendance-info-value.not-set {
+  color: rgba(255,255,255,0.3);
+  font-weight: var(--fw-regular);
+}
+
+/* ── Location Card ───────────────────────────────────────── */
+.location-card {
+  padding: var(--space-5) var(--space-6);
+}
+
+.location-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--gray-50);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+}
+
+.location-icon {
+  color: var(--primary-500);
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.location-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location-link {
+  color: var(--primary-600);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.location-link:hover { text-decoration: underline; }
+
+/* ── Today Status Row ────────────────────────────────────── */
+.today-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--gray-100);
+}
+
+.today-status-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.today-status-row:first-child {
+  padding-top: 0;
+}
+
+.today-status-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--gray-500);
+}
+
+.today-status-label svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gray-400);
+}
+
+.today-status-value {
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--gray-800);
+}
+
+.today-status-value.not-set {
+  color: var(--gray-300);
+  font-weight: var(--fw-regular);
+}
+
+/* ── History Table ───────────────────────────────────────── */
+.history-date-col { white-space: nowrap; }
+
+.history-time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.history-duration {
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+/* ── Dashboard Quick Actions (mobile) ───────────────────── */
+@media (max-width: 768px) {
+  .attendance-card {
+    padding: var(--space-6);
+  }
+
+  .live-clock {
+    font-size: 3rem;
+  }
+
+  .attendance-actions {
+    gap: var(--space-3);
+  }
+
+  .attendance-btn {
+    padding: var(--space-4) var(--space-3);
+    min-height: 80px;
+  }
+
+  .attendance-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

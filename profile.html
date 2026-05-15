@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — EBS Attendance System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text y='.9em' font-size='70' x='15'>🏢</text></svg>" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages/profile.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-brand">
+      <div class="loader-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="loader-brand-text">EBS <span>Attendance</span></div>
+    </div>
+    <div class="spinner-lg"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/" class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-name">EBS Attendance</span>
+          <span class="sidebar-brand-tagline">Egypt Bakery Stores</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+
+        <a class="nav-item" data-page="dashboard" href="dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          Dashboard
+        </a>
+
+        <a class="nav-item active" data-page="profile" href="profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          My Profile
+        </a>
+
+        <a class="nav-item" data-page="history" href="dashboard.html#history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Attendance History
+        </a>
+
+        <div class="sidebar-section-label">Future Features</div>
+
+        <span class="nav-item disabled">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Geofencing
+          <span class="nav-item-soon">Soon</span>
+        </span>
+
+        <span class="nav-item disabled">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Reports
+          <span class="nav-item-soon">Soon</span>
+        </span>
+
+        <span class="nav-item disabled">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Admin Panel
+          <span class="nav-item-soon">Soon</span>
+        </span>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user">
+          <div class="avatar" id="sidebar-avatar">??</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-name">Loading...</div>
+            <div class="sidebar-user-role" id="sidebar-role">—</div>
+          </div>
+          <button class="sidebar-logout-btn" id="logout-btn" title="Sign out" aria-label="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- Top Nav -->
+      <header class="topnav">
+        <button class="topnav-hamburger" id="hamburger" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="topnav-title">My Profile</div>
+        <div class="topnav-right">
+          <span class="topnav-date" id="topnav-date"></span>
+          <div class="avatar" id="topnav-avatar">??</div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+
+        <div class="page-header">
+          <div class="page-header-title">My Profile</div>
+          <div class="page-header-subtitle">Your employee information and account details.</div>
+        </div>
+
+        <!-- Profile Header Card -->
+        <div class="profile-header-card">
+          <div class="profile-header-inner">
+            <div class="profile-avatar-wrapper">
+              <div class="profile-avatar-main" id="profile-avatar-main">??</div>
+              <div class="profile-status-dot"></div>
+            </div>
+            <div class="profile-identity">
+              <div class="profile-full-name" id="profile-full-name">Loading...</div>
+              <div class="profile-job-title" id="profile-job-title">—</div>
+              <div class="profile-badges">
+                <div class="profile-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 9h4M14 13h4"/></svg>
+                  <span id="profile-badge-code">—</span>
+                </div>
+                <div class="profile-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="1" y="3" width="15" height="18"/><path d="M16 8h4l3 3v10h-7V8z"/></svg>
+                  <span id="profile-badge-dept">—</span>
+                </div>
+                <div class="profile-badge" id="profile-role-badge">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Employee
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monthly Summary -->
+        <div class="card" style="margin-bottom:var(--space-6);">
+          <div class="card-header">
+            <div>
+              <div class="card-title">This Month's Summary</div>
+              <div class="card-subtitle" id="month-label">—</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="monthly-summary-grid">
+              <div class="monthly-stat" style="border-color:var(--primary-200); background:var(--primary-50);">
+                <div class="monthly-stat-value" id="month-present" style="color:var(--primary-600);">—</div>
+                <div class="monthly-stat-label">Days Present</div>
+              </div>
+              <div class="monthly-stat" style="border-color:var(--warning-100); background:var(--warning-50);">
+                <div class="monthly-stat-value" id="month-late" style="color:var(--warning-600);">—</div>
+                <div class="monthly-stat-label">Late Arrivals</div>
+              </div>
+              <div class="monthly-stat" style="border-color:var(--error-100); background:var(--error-50);">
+                <div class="monthly-stat-value" id="month-absent" style="color:var(--error-600);">—</div>
+                <div class="monthly-stat-label">Absences</div>
+              </div>
+              <div class="monthly-stat" style="border-color:var(--success-100); background:var(--success-50);">
+                <div class="monthly-stat-value" id="month-total" style="color:var(--success-600);">—</div>
+                <div class="monthly-stat-label">Total Records</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="grid-cols-2" style="margin-bottom:var(--space-6);">
+
+          <!-- Personal Info -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Personal Information</div>
+            </div>
+            <div class="card-body" style="padding-top:var(--space-2); padding-bottom:var(--space-2);">
+              <div class="profile-info-grid">
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Full Name</div>
+                    <div class="profile-info-value" id="info-full-name">—</div>
+                  </div>
+                </div>
+
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 9h4M14 13h4"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Employee Code</div>
+                    <div class="profile-info-value" id="info-emp-code">—</div>
+                  </div>
+                </div>
+
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Company Email</div>
+                    <div class="profile-info-value" id="info-email" style="font-size:var(--text-xs);">—</div>
+                  </div>
+                </div>
+
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="18"/><path d="M16 8h4l3 3v10h-7V8z"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Department</div>
+                    <div class="profile-info-value" id="info-department">—</div>
+                  </div>
+                </div>
+
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-gray">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Job Title</div>
+                    <div class="profile-info-value" id="info-job-title">—</div>
+                  </div>
+                </div>
+
+                <div class="profile-info-row">
+                  <div class="profile-info-icon profile-info-icon-gray">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </div>
+                  <div class="profile-info-content">
+                    <div class="profile-info-label">Member Since</div>
+                    <div class="profile-info-value" id="info-created-at">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security & Account -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-6);">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Security</div>
+              </div>
+              <div class="card-body">
+                <div class="security-item">
+                  <div class="security-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  </div>
+                  <div class="security-item-info">
+                    <div class="security-item-title">Password</div>
+                    <div class="security-item-desc">Last changed: account creation</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="change-password-btn">Change</button>
+                </div>
+
+                <div class="security-item">
+                  <div class="security-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </div>
+                  <div class="security-item-info">
+                    <div class="security-item-title">Company Email</div>
+                    <div class="security-item-desc" id="security-email-display">—</div>
+                  </div>
+                  <span class="badge badge-present">Verified</span>
+                </div>
+
+                <div class="security-item">
+                  <div class="security-item-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div class="security-item-info">
+                    <div class="security-item-title">Row Level Security</div>
+                    <div class="security-item-desc">Data protected by Supabase RLS</div>
+                  </div>
+                  <span class="badge badge-present">Active</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="card" style="border-color:var(--error-200);">
+              <div class="card-header" style="border-color:var(--error-100);">
+                <div>
+                  <div class="card-title" style="color:var(--error-600);">Account</div>
+                  <div class="card-subtitle">Manage your account session</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <p style="font-size:var(--text-sm); color:var(--gray-500); margin-bottom:var(--space-4); line-height:var(--leading-relaxed);">
+                  Signing out will end your current session. You'll need to sign in again to access the attendance system.
+                </p>
+                <button class="btn btn-danger btn-full" id="profile-logout-btn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Change Password Modal (hidden) -->
+        <div id="change-password-modal" style="display:none;">
+          <div class="modal-backdrop" id="pw-backdrop">
+            <div class="modal">
+              <div class="modal-header">
+                <h3 class="modal-title">Change Password</h3>
+                <button class="btn btn-ghost btn-sm" id="close-pw-modal" aria-label="Close">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="modal-body">
+                <form id="change-password-form" novalidate>
+                  <div class="form-group" style="margin-bottom:var(--space-4);">
+                    <label class="form-label" for="new-password">New Password <span class="required">*</span></label>
+                    <div class="form-input-wrapper">
+                      <svg class="form-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                      <input type="password" id="new-password" placeholder="Min. 8 characters" autocomplete="new-password" />
+                    </div>
+                    <span class="form-error" id="error-new-password"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="confirm-new-password">Confirm New Password <span class="required">*</span></label>
+                    <div class="form-input-wrapper">
+                      <svg class="form-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                      <input type="password" id="confirm-new-password" placeholder="Re-enter new password" autocomplete="new-password" />
+                    </div>
+                    <span class="form-error" id="error-confirm-new-password"></span>
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-pw-modal">Cancel</button>
+                <button class="btn btn-primary" id="save-password-btn">Update Password</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/pages/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — EBS Attendance System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><text y='.9em' font-size='70' x='15'>🏢</text></svg>" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages/admin.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-brand">
+      <div class="loader-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="loader-brand-text">EBS <span>Admin</span></div>
+    </div>
+    <div class="spinner-lg"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="/" class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="sidebar-brand-text">
+          <span class="sidebar-brand-name">EBS Admin</span>
+          <span class="sidebar-brand-tagline">Control Panel</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Employee Area</div>
+
+        <a class="nav-item" data-page="dashboard" href="dashboard.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          My Dashboard
+        </a>
+
+        <a class="nav-item" data-page="profile" href="profile.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+
+        <div class="sidebar-section-label">Admin</div>
+
+        <a class="nav-item active" data-page="admin" href="admin.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Admin Panel
+        </a>
+
+        <a class="nav-item" data-tab="today" href="#" id="nav-today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Today's Attendance
+        </a>
+
+        <a class="nav-item" data-tab="employees" href="#" id="nav-employees">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Manage Employees
+        </a>
+
+        <a class="nav-item" data-tab="reports" href="#" id="nav-reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="profile.html" class="sidebar-user">
+          <div class="avatar" id="sidebar-avatar">??</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-name">Loading...</div>
+            <div class="sidebar-user-role" style="color:var(--primary-400);" id="sidebar-role-label">Admin</div>
+          </div>
+          <button class="sidebar-logout-btn" id="logout-btn" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+      <!-- Top Nav -->
+      <header class="topnav">
+        <button class="topnav-hamburger" id="hamburger" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topnav-title">Admin Panel</div>
+        <div class="topnav-right">
+          <span class="topnav-date" id="topnav-date"></span>
+          <div class="avatar" id="topnav-avatar">??</div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+          <div class="page-header-title">Admin Control Panel</div>
+          <div class="page-header-subtitle">Manage employees, monitor attendance, and generate reports.</div>
+        </div>
+
+        <!-- ── Stats Bar ──────────────────────────────────── -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat">
+            <div class="admin-stat-icon stat-icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="admin-stat-value" id="stat-total">—</div>
+            <div class="admin-stat-label">Total Employees</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon stat-icon-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="admin-stat-value" id="stat-checked-in">—</div>
+            <div class="admin-stat-label">Checked In Today</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon stat-icon-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="admin-stat-value" id="stat-late">—</div>
+            <div class="admin-stat-label">Late Today</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon stat-icon-green" style="background:var(--primary-50);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary-600);"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </div>
+            <div class="admin-stat-value" id="stat-checked-out">—</div>
+            <div class="admin-stat-label">Checked Out</div>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-icon stat-icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div class="admin-stat-value" id="stat-not-in">—</div>
+            <div class="admin-stat-label">Not Checked In</div>
+          </div>
+        </div>
+
+        <!-- ── Tabs ───────────────────────────────────────── -->
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="today">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Today's Attendance
+          </button>
+          <button class="tab-btn" data-tab="employees">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Employees
+          </button>
+          <button class="tab-btn" data-tab="reports">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Reports
+          </button>
+        </div>
+
+        <!-- ── Tab: Today ─────────────────────────────────── -->
+        <div class="tab-panel active card" id="tab-today">
+          <div class="table-toolbar">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="today-search" placeholder="Search by name, code, department..." />
+            </div>
+            <div class="toolbar-right">
+              <input type="date" id="today-date-picker" />
+              <button class="btn btn-secondary btn-sm" id="today-refresh-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                Refresh
+              </button>
+              <button class="export-btn" id="today-export-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Duration</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="today-tbody">
+                <tr><td colspan="7"><div class="empty-state"><div class="spinner-lg"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ── Tab: Employees ─────────────────────────────── -->
+        <div class="tab-panel card" id="tab-employees">
+          <div class="table-toolbar">
+            <div class="search-input-wrapper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="emp-search" placeholder="Search by name, code, department..." />
+            </div>
+            <div class="toolbar-right">
+              <select id="dept-filter" style="font-size:var(--text-sm); padding:var(--space-2) var(--space-3); width:auto;">
+                <option value="">All Departments</option>
+              </select>
+              <select id="role-filter" style="font-size:var(--text-sm); padding:var(--space-2) var(--space-3); width:auto;">
+                <option value="">All Roles</option>
+                <option value="employee">Employee</option>
+                <option value="manager">Manager</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Code</th>
+                  <th>Department</th>
+                  <th>Job Title</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employees-tbody">
+                <tr><td colspan="8"><div class="empty-state"><div class="spinner-lg"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer" style="display:flex; align-items:center; justify-content:space-between;">
+            <span id="emp-count" class="text-sm text-muted">Loading...</span>
+          </div>
+        </div>
+
+        <!-- ── Tab: Reports ───────────────────────────────── -->
+        <div class="tab-panel card" id="tab-reports">
+          <div class="report-filters">
+            <div class="filter-group">
+              <span class="filter-label">From Date</span>
+              <input type="date" id="report-start" />
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">To Date</span>
+              <input type="date" id="report-end" />
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Department</span>
+              <select id="report-dept">
+                <option value="">All Departments</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <span class="filter-label">Status</span>
+              <select id="report-status">
+                <option value="">All Statuses</option>
+                <option value="present">Present</option>
+                <option value="late">Late</option>
+                <option value="early_leave">Early Leave</option>
+                <option value="absent">Absent</option>
+              </select>
+            </div>
+            <div class="filter-group" style="flex-direction:row; gap:var(--space-2);">
+              <button class="btn btn-primary btn-sm" id="report-run-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Run Report
+              </button>
+              <button class="export-btn" id="report-export-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Report Stats Summary -->
+          <div id="report-summary" style="display:none; padding:var(--space-4) var(--space-6); background:var(--gray-50); border-bottom:var(--border-width) solid var(--border-color);">
+            <div style="display:flex; gap:var(--space-6); flex-wrap:wrap;">
+              <span class="text-sm"><strong id="rs-total">0</strong> <span class="text-muted">Records</span></span>
+              <span class="text-sm"><strong id="rs-present" style="color:var(--success-600);">0</strong> <span class="text-muted">Present</span></span>
+              <span class="text-sm"><strong id="rs-late" style="color:var(--warning-600);">0</strong> <span class="text-muted">Late</span></span>
+              <span class="text-sm"><strong id="rs-early" style="color:var(--warning-600);">0</strong> <span class="text-muted">Early Leave</span></span>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Employee</th>
+                  <th>Department</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="report-tbody">
+                <tr>
+                  <td colspan="7">
+                    <div class="empty-state">
+                      <div class="empty-state-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="32" height="32"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                      </div>
+                      <div class="empty-state-title">Select a date range and click "Run Report"</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Employee Detail Drawer (slide-in) -->
+  <div id="emp-drawer" style="
+    position:fixed; top:0; right:-420px; width:420px; height:100vh;
+    background:var(--white); box-shadow:var(--shadow-2xl);
+    z-index:var(--z-modal); transition:right var(--transition-slow);
+    display:flex; flex-direction:column; overflow:hidden;
+  ">
+    <div style="padding:var(--space-5) var(--space-6); border-bottom:var(--border-width) solid var(--border-color); display:flex; align-items:center; justify-content:space-between;">
+      <h3 style="font-size:var(--text-lg); font-weight:var(--fw-bold);">Employee Details</h3>
+      <button class="btn btn-ghost btn-sm" id="close-drawer">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="drawer-content" style="flex:1; overflow-y:auto; padding:var(--space-6);">
+      <!-- filled by JS -->
+    </div>
+  </div>
+  <div id="drawer-overlay" style="display:none; position:fixed; inset:0; background:rgb(0 0 0/0.4); z-index:calc(var(--z-modal) - 1); backdrop-filter:blur(2px);"></div>
+
+  <script type="module" src="js/pages/admin.js"></script>
+</body>
+</html>
